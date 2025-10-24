@@ -1,0 +1,39 @@
+// Problem 1: Sum of distinct elements from two sets
+// Using arrays to represent sets
+
+Algorithm SumDistinct(A, B, n, m)
+    // A is array of size n, B is array of size m
+    sum = 0
+    // Add elements from A not in B
+    for i = 1 to n do
+        found = false
+        for j = 1 to m do
+            if A[i] == B[j] then
+                found = true
+                break
+            end if
+        end for
+        if not found then
+            sum = sum + A[i]
+        end if
+    end for
+    // Add elements from B not in A
+    for j = 1 to m do
+        found = false
+        for i = 1 to n do
+            if B[j] == A[i] then
+                found = true
+                break
+            end if
+        end for
+        if not found then
+            sum = sum + B[j]
+        end if
+    end for
+    return sum
+end Algorithm
+
+// Example usage:
+// A = [3,1,7,9], n=4
+// B = [2,4,1,9,3], m=5
+// Output: 13 (4+7+2)
